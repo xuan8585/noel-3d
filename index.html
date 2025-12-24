@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- nền động + tuyết -->
+<canvas id="bgFx"></canvas>
+
+<section id="sceneStart" class="scene active">
+  <div class="startBox">
+    <div class="logoRing"></div>
+    <div class="title">Merry Christmas</div>
+    <div class="sub">Bấm Start để bắt đầu 🎄✨</div>
+
+    <button id="btnStart" class="btnStart">
+      <span class="btnGlow"></span>
+      <span class="btnText">START</span>
+      <span class="btnSpark"></span>
+    </button>
+  </div>
+</section>
+
+<section id="sceneTree" class="scene">
+  <!-- canvas chỉ để bắn pháo bông/đốm sáng -->
+  <canvas id="treeCanvas"></canvas>
+
+  <!-- CÂY THÔNG: vẽ LIỀN 1 NÉT bằng SVG -->
+  <div class="treeStage">
+    <svg id="treeSvg" viewBox="0 0 800 900" aria-hidden="true">
+      <!-- ngôi sao -->
+      <g id="treeStar">
+        <path d="M400 70
+                 L420 120
+                 L475 125
+                 L432 160
+                 L445 215
+                 L400 185
+                 L355 215
+                 L368 160
+                 L325 125
+                 L380 120 Z"/>
+      </g>
+
+      <!-- nét cây liền -->
+      <path id="treePath"
+            d="M400 150
+               C455 190, 500 225, 470 260
+               C440 292, 505 315, 475 350
+               C445 385, 535 410, 500 445
+               C465 480, 585 520, 540 560
+               C495 600, 640 640, 565 690
+               C500 735, 460 760, 400 770
+               C340 760, 300 735, 235 690
+               C160 640, 305 600, 260 560
+               C215 520, 335 480, 300 445
+               C265 410, 355 385, 325 350
+               C295 315, 360 292, 330 260
+               C300 225, 345 190, 400 150"
+      />
+      <!-- chân đế -->
+      <path id="treeBase" d="M250 805 C330 770, 470 770, 550 805" />
+    </svg>
+  </div>
+
+  <div class="loader">
+    <div class="loaderTitle">Đang vẽ cây thông Noel...</div>
+    <div class="bar"><div id="barFill" class="fill"></div></div>
+    <div id="barPct" class="pct">0%</div>
+  </div>
+</section>
+
+<section id="sceneCard" class="scene sceneCard">
+  <div id="worldCard" class="world">
+    <canvas id="cardSnow"></canvas>
+
+    <img class="decoSanta" src="assets/santa.png" alt="" />
+    <img class="decoSnowman" src="assets/snowman.png" alt="" />
+
+    <div id="rainTextLayerCard" class="rainTextLayer"></div>
+
+    <div class="cardWrap">
+      <div id="card" class="card">
+        <div class="half left">
+          <div class="coverInner">
+            <div class="seal">
+              <div class="sealSky"></div>
+              <div class="sealMoon"></div>
+
+              <svg class="sealSvg" viewBox="0 0 200 120" aria-hidden="true">
+                <g fill="none" stroke="rgba(255,255,255,0.96)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M65 70 C80 55, 105 55, 120 70" />
+                  <path d="M58 75 L128 75" />
+                  <path d="M55 85 C70 92, 120 92, 140 82" />
+                  <path d="M120 70 C140 60, 160 50, 175 48" />
+                  <path d="M178 50 L188 50" />
+                  <path d="M184 50 L184 62" />
+                  <path d="M184 62 L176 70" />
+                  <path d="M184 62 L192 70" />
+                  <path d="M184 50 L176 40" />
+                  <path d="M184 50 L192 40" />
+                </g>
+              </svg>
+
+              <div class="sealSnow"></div>
+            </div>
+
+            <div class="coverTitle">Merry<br/>Christmas</div>
+            <div class="coverSub">2025</div>
+          </div>
+        </div>
+
+        <div class="half right">
+          <div class="coverInner">
+            <div class="coverTitle small">🎄</div>
+            <div class="coverSub">Noel an lành</div>
+          </div>
+        </div>
+
+        <div class="inside">
+          <div class="insideTitle">🎁 Thiệp Noel</div>
+          <div id="typeText" class="typeText"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sceneFinal" class="scene sceneFinal">
+  <div id="worldFinal" class="world">
+    <canvas id="finalSnow"></canvas>
+    <canvas id="finalFx"></canvas>
+
+    <div id="rainTextLayerFinal" class="rainTextLayer"></div>
+
+    <div class="finalCenter">
+      <div class="finalTitle">✨ Merry Christmas ✨</div>
+    </div>
+  </div>
+</section>
+
+<audio id="bgm" src="assets/noel.mp3" loop></audio>
+<script src="main.js"></script>
+</body>
+</html>
